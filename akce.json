@@ -1,0 +1,40 @@
+{
+  "navod": "Plakát nahrajte do složky plakaty a přidejte ho do seznamu níže. nazev = název akce, datum = den konání (RRRR-MM-DD), misto = kde, obrazek = cesta k plakátu, do = poslední den, kdy se má plakát zobrazovat (po něm sám zmizí). Když je seznam prázdný, ukáží se prázdná místa pro plakáty.",
+  "priklad": {
+    "nazev": "Hasičský ples",
+    "datum": "2027-02-13",
+    "misto": "sál Agro družstva, Dolní Záhoří",
+    "obrazek": "plakaty/ples-2027.jpg",
+    "do": "2027-02-13"
+  },
+  "plakaty": [
+    {
+      "nazev": "Prodej vánočních kaprů",
+      "datum": "2026-12-22",
+      "misto": "Dolní Záhoří, u rybníku, 11–15 h",
+      "obrazek": "plakaty/prodej-kapru-2026.jpg",
+      "do": "2026-12-22"
+    },
+    {
+      "nazev": "Po stopách zlatého prasátka",
+      "datum": "2026-12-24",
+      "misto": "sraz u zbrojnice v Horním Záhoří, 12:30",
+      "obrazek": "plakaty/zlate-prasatko-2026.jpg",
+      "do": "2026-12-24"
+    },
+    {
+      "nazev": "Novoroční ohňostroj",
+      "datum": "2027-01-01",
+      "misto": "Horní Záhoří, od 17 h",
+      "obrazek": "plakaty/novorocni-ohnostroj-2027.jpg",
+      "do": "2027-01-01"
+    },
+    {
+      "nazev": "Hasičský ples",
+      "datum": "2027-02-19",
+      "misto": "sál Agro, Dolní Záhoří, 20:00",
+      "obrazek": "plakaty/ples-2027.jpg",
+      "do": "2027-02-19"
+    }
+  ]
+}

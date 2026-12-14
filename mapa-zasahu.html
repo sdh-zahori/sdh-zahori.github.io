@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa zásahů od roku 2006 – SDH Záhoří</title>
+<meta name="claude:search" content="Webové stránky Sboru dobrovolných hasičů Záhoří (okres Písek): aktuality a plakáty akcí, Facebook sboru, mapa zásahů od roku 2006, historie sboru, požární sport, užitečné hasičské odkazy a kontakty. Červený hasičský vzhled se znakem sboru.">
+<meta name="description" content="Mapa zásahů jednotky SDH Záhoří od roku 2006.">
+<link rel="icon" href="img/znak.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM7 12h5v5H7z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></symbol>
+</svg>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="index.html"><img src="img/znak.png" alt="">SDH Záhoří</a>
+  <button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav">
+   <a href="index.html#aktualne">Aktuálně</a>
+   <a href="index.html#o-nas">O nás</a>
+   <a href="mapa-zasahu.html" aria-current="page">Mapa zásahů</a>
+   <a href="index.html#akce">Akce</a>
+   <a href="index.html#sport">Požární sport</a>
+   <a href="historie.html">Historie a znak</a>
+   <a href="index.html#uzitecne">Užitečné</a>
+   <a href="index.html#kontakt">Kontakt</a>
+  </nav>
+ </div>
+</header>
+<main>
+<div class="page-head">
+ <div class="wrap">
+  <div class="crumbs"><a href="index.html">Úvod</a> › Mapa zásahů</div>
+  <h1>Mapa zásahů od roku 2006</h1>
+  <p>Kam jsme vyjížděli. Vyberte rok nebo druh zásahu, klepněte na značku v mapě či na řádek v seznamu.</p>
+ </div>
+</div>
+<section style="padding-top:28px">
+ <div class="wrap">
+  <div class="mz-bar">
+   <div class="mz-years" id="years" role="group" aria-label="Rok"></div>
+   <div class="mz-legend" id="legend" role="group" aria-label="Druh zásahu"></div>
+  </div>
+  <div class="mz">
+   <div class="mz-map"><div id="map"></div><p class="mz-note" id="note" hidden>Podkladová mapa se zobrazí na zveřejněném webu. Značky zásahů fungují i bez ní.</p></div>
+   <aside class="mz-side">
+    <div class="mz-head"><b id="cnt">0</b> zásahů</div>
+    <ol class="mz-list" id="list"></ol>
+   </aside>
+  </div>
+  <h3 style="margin-top:36px">Počet zásahů v mapě podle roku</h3>
+  <div class="mz-bars" id="bars"></div>
+  <p style="color:var(--mute);font-size:15px;margin-top:18px">Údaje 2006–2018 pocházejí z naší původní mapy v Google Mapách, rok 2026 z výjezdové knihy. Roky 2019–2025 zatím v mapě chybí. <a href="https://www.google.com/maps/d/viewer?mid=18t0b0XPUj6usqGQeay6Dq6FdmRlWGqD8">Původní mapa v Google Mapách</a></p>
+ </div>
+</section>
+</main>
+<style>
+.mz-bar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.mz-years,.mz-legend{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.mz-years button,.mz-legend button{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Barlow",sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.mz-years button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.mz-legend button[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.mz-legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.mz{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;height:min(72vh,680px)}
+@media(max-width:900px){.mz{grid-template-columns:1fr;height:auto}.mz-map{height:62vh}.mz-side{max-height:420px}}
+.mz-map{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e8e4dc}
+#map{position:absolute;inset:0}
+.mz-note{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;margin:0;background:#fffe;color:#18181b;border-radius:8px;padding:8px 12px;font-size:14px}
+.mz-side{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.mz-head{padding:10px 14px;border-bottom:1px solid var(--line)}
+.mz-head b{font:700 26px "Barlow Condensed",sans-serif;color:var(--red)}
+.mz-list{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+.mz-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px;line-height:1.35}
+.mz-list li:hover,.mz-list li.on{background:var(--bg2)}
+.mz-list small{color:var(--mute);display:block}
+.bd{flex:none}
+.mk{background:none;border:0}
+.leaflet-popup-content{font:15px/1.4 "Barlow",sans-serif}
+.mz-bars{display:grid;gap:4px}
+.mz-bars div{display:grid;grid-template-columns:52px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:15px}
+.mz-bars span{height:18px;background:var(--red);border-radius:4px}
+.mz-bars em{font-style:normal;color:var(--mute)}
+</style>
+<footer>
+ <div class="wrap">
+  <div><b style="color:#fff">Sbor dobrovolných hasičů Záhoří</b><br>Horní Záhoří 8, 398 18 Záhoří · IČ 63899621</div>
+  <div><a href="mailto:hasici.zahori@seznam.cz">hasici.zahori@seznam.cz</a><br><a href="https://www.facebook.com/hasici.zahori">facebook.com/hasici.zahori</a></div>
+  <div>Obec Záhoří: <a href="https://www.zahori.cz">www.zahori.cz</a><br>V nouzi volejte <b style="color:#f2c200">150</b> nebo <b style="color:#f2c200">112</b></div>
+ </div>
+</footer>
+<dialog id="lb"><button type="button" aria-label="Zavřít">×</button><img alt=""></dialog>
+<script src="site.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>
